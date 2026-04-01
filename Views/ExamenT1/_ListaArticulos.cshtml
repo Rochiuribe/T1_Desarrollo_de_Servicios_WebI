@@ -1,0 +1,27 @@
+@model IEnumerable<DSW1_T1_URIBE_ROSA.Models.Articulos>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Código</th>
+            <th>Artículo</th>
+            <th>Unidad Medida</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Categoría</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.cod_art</td>
+                <td>@item.nom_art</td>
+                <td>@item.uni_med</td>
+                <td>S/. @item.pre_art.ToString("N2")</td>
+                <td>@item.stk_art</td>
+                <td>@item.nom_cat</td>
+            </tr>
+        }
+    </tbody>
+</table>

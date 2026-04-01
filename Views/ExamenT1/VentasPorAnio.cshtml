@@ -1,0 +1,67 @@
+@model List<DSW1_T1_URIBE_ROSA.Models.VentasAnio>
+
+@{
+    ViewData["Title"] = "Ventas por Año";
+}
+
+<h2>Consulta de Ventas por Año</h2>
+
+<form method="get" class="mb-3">
+    <div class="row">
+        <div class="col-md-3">
+            <label class="form-label">Ingrese el Año:</label>
+            <input type="number" name="year" value="@ViewBag.Year" class="form-control" />
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary">Filtrar</button>
+        </div>
+    </div>
+</form>
+
+@if (Model != null && Model.Count > 0)
+{
+    <p>Total de registros encontrados: <strong>@ViewBag.TotalRegistros</strong></p>
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Num. Venta</th>
+                <th>Fecha Venta</th>
+                <th>Cliente</th>
+                <th>Vendedor</th>
+                <th>Total Venta</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.num_vta</td>
+                    <td>@item.fec_vta.ToString("dd/MM/yyyy")</td>
+                    <td>@item.nom_cli</td>
+                    <td>@item.nom_ven</td>
+                    <td>S/. @item.tot_vta.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (ViewBag.TotalPaginas > 1)
+    {
+        <nav>
+            <ul class="pagination">
+                @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                {
+                    <li class="page-item @(i == ViewBag.PaginaActual ? "active" : "")">
+                        <a class="page-link" href="/ExamenT1/VentasPorAnio?year=@ViewBag.Year&page=@i">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="alert alert-warning">
+        No se encontraron registros para el año @ViewBag.Year.
+    </div>
+}
